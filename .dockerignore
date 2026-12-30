@@ -1,0 +1,10 @@
+node_modules
+logs
+release
+work
+outputs
+tests
+.git
+*.log
+*.pid
+

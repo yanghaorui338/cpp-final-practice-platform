@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="基于 2007—2022 C++ 期末试卷与课堂 PPT 整理的具体考点背诵册"
+    />
+    <title>C++ 考点背诵册</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/knowledge.css" />
+  </head>
+  <body>
+    <svg class="icon-sprite" aria-hidden="true">
+      <symbol id="i-book" viewBox="0 0 24 24">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+      </symbol>
+      <symbol id="i-cards" viewBox="0 0 24 24">
+        <rect x="7" y="3" width="14" height="15" rx="2" />
+        <path d="M3 7v12a2 2 0 0 0 2 2h11" />
+        <path d="M11 8h6M11 12h6" />
+      </symbol>
+      <symbol id="i-scales" viewBox="0 0 24 24">
+        <path d="M12 3v18M8 21h8M5 6h14" />
+        <path d="m5 6-3 6h6ZM19 6l-3 6h6Z" />
+        <path d="M2 12a3 3 0 0 0 6 0M16 12a3 3 0 0 0 6 0" />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-4-4" />
+      </symbol>
+      <symbol id="i-filter" viewBox="0 0 24 24">
+        <path d="M4 5h16l-6 7v6l-4 2v-8Z" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M18 6 6 18" />
+      </symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24">
+        <path d="m6 9 6 6 6-6" />
+      </symbol>
+      <symbol id="i-chevron-left" viewBox="0 0 24 24">
+        <path d="m15 18-6-6 6-6" />
+      </symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24">
+        <path d="m9 18 6-6-6-6" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m5 12 4 4L19 6" />
+      </symbol>
+      <symbol id="i-check-circle" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="m8 12 3 3 5-6" />
+      </symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+        <path d="M3 3v5h5" />
+      </symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24">
+        <path d="m12 3 1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5Z" />
+        <path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z" />
+        <path d="m5 14 .8 2.2L8 17l-2.2.8L5 20l-.8-2.2L2 17l2.2-.8Z" />
+      </symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24">
+        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+        <circle cx="12" cy="12" r="3" />
+      </symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 8v4M12 16h.01" />
+      </symbol>
+      <symbol id="i-terminal" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="16" rx="2" />
+        <path d="m7 9 3 3-3 3M13 15h4" />
+      </symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </symbol>
+      <symbol id="i-shuffle" viewBox="0 0 24 24">
+        <path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+      </symbol>
+      <symbol id="i-loader" viewBox="0 0 24 24">
+        <path d="M21 12a9 9 0 1 1-6.2-8.6" />
+      </symbol>
+    </svg>
+
+    <header class="kb-topbar">
+      <a class="kb-brand" href="/" aria-label="返回 C++ 期末练习台">
+        <span class="kb-brand-mark"><span>C</span><span>++</span></span>
+        <span class="kb-brand-copy">
+          <strong>C++ 考点背诵册</strong>
+          <small>CS1501 · 2007—2022</small>
+        </span>
+      </a>
+      <nav class="kb-nav" aria-label="主导航">
+        <a href="/">
+          <svg><use href="#i-terminal"></use></svg>
+          <span>刷题平台</span>
+        </a>
+        <a class="is-active" href="/knowledge.html" aria-current="page">
+          <svg><use href="#i-cards"></use></svg>
+          <span>考点背诵</span>
+        </a>
+        <a href="/judgment.html">
+          <svg><use href="#i-scales"></use></svg>
+          <span>易错判断</span>
+        </a>
+      </nav>
+      <div class="kb-data-status">
+        <span class="status-dot" id="dataStatusDot"></span>
+        <span id="dataStatusText">正在载入</span>
+      </div>
+      <button
+        class="icon-button mobile-filter-button"
+        id="openFilterButton"
+        type="button"
+        title="打开筛选"
+        aria-label="打开筛选"
+      >
+        <svg><use href="#i-filter"></use></svg>
+      </button>
+    </header>
+
+    <main class="kb-shell">
+      <section class="kb-overview" aria-labelledby="pageTitle">
+        <div class="overview-copy">
+          <span class="eyebrow">试卷频次 × 课堂 PPT × 具体规则</span>
+          <h1 id="pageTitle">69 个考点背诵册</h1>
+          <p>
+            每张卡只背一个具体考点：必背规则、最小例题、易错辨析和对应真题入口。
+          </p>
+          <div class="focus-chips" id="focusChips" aria-label="四年全中考点"></div>
+        </div>
+        <div class="overview-metrics" aria-label="背诵进度">
+          <div>
+            <span>S 级冲刺</span>
+            <strong id="sPriorityCount">—</strong>
+            <small>优先掌握</small>
+          </div>
+          <div>
+            <span>近年必背</span>
+            <strong id="recentCount">—</strong>
+            <small>2019—2022 覆盖 ≥2 轮</small>
+          </div>
+          <div>
+            <span>已掌握</span>
+            <strong id="masteredCount">—</strong>
+            <small id="masteredRate">0 / 69</small>
+          </div>
+        </div>
+      </section>
+
+      <div class="kb-toolbar">
+        <label class="search-field" for="knowledgeSearch">
+          <svg><use href="#i-search"></use></svg>
+          <input
+            id="knowledgeSearch"
+            type="search"
+            placeholder="搜索考点、规则、易错点或代码"
+            autocomplete="off"
+          />
+          <kbd>/</kbd>
+        </label>
+        <label class="sort-control">
+          <span>排序</span>
+          <select id="sortSelect">
+            <option value="recent">近年优先</option>
+            <option value="frequency">总考频优先</option>
+            <option value="chapter">章节顺序</option>
+          </select>
+        </label>
+        <div class="mode-switch" role="group" aria-label="展示模式">
+          <button class="is-active" type="button" data-mode="reading" aria-pressed="true">
+            <svg><use href="#i-book"></use></svg>
+            阅读
+          </button>
+          <button type="button" data-mode="flash" aria-pressed="false">
+            <svg><use href="#i-cards"></use></svg>
+            快闪
+          </button>
+        </div>
+        <button
+          class="icon-button mobile-filter-button"
+          id="mobileFilterButton"
+          type="button"
+          title="打开筛选"
+          aria-label="打开筛选"
+        >
+          <svg><use href="#i-filter"></use></svg>
+        </button>
+      </div>
+
+      <div class="kb-layout">
+        <button
+          class="kb-scrim"
+          id="filterScrim"
+          type="button"
+          aria-label="关闭筛选"
+        ></button>
+
+        <aside class="kb-filter-rail" id="filterRail" aria-label="考点筛选">
+          <div class="rail-title">
+            <div>
+              <span class="eyebrow">复习范围</span>
+              <h2>筛选与进度</h2>
+            </div>
+            <button
+              class="icon-button rail-close"
+              id="closeFilterButton"
+              type="button"
+              title="关闭筛选"
+              aria-label="关闭筛选"
+            >
+              <svg><use href="#i-close"></use></svg>
+            </button>
+          </div>
+
+          <div class="progress-panel">
+            <div class="progress-ring" id="progressRing">
+              <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-copy">
+              <strong id="reviewedSummary">0 / 69</strong>
+              <span>已有复习标记</span>
+              <small id="lastReviewText">尚未开始</small>
+            </div>
+          </div>
+
+          <div class="rail-section">
+            <div class="rail-section-title">
+              <span>快速范围</span>
+              <small id="scopeCount">69 个</small>
+            </div>
+            <div class="scope-list" id="scopeList">
+              <button class="is-active" type="button" data-scope="all">
+                <span>全部考点</span>
+                <strong data-count="all">—</strong>
+              </button>
+              <button type="button" data-scope="s">
+                <span><i class="priority-dot s"></i>S 级冲刺</span>
+                <strong data-count="s">—</strong>
+              </button>
+              <button type="button" data-scope="recent">
+                <span><i class="priority-dot recent"></i>近年必背</span>
+                <strong data-count="recent">—</strong>
+              </button>
+              <button type="button" data-scope="review">
+                <span><i class="priority-dot review"></i>待复习</span>
+                <strong data-count="review">—</strong>
+              </button>
+              <button type="button" data-scope="mastered">
+                <span><i class="priority-dot mastered"></i>已掌握</span>
+                <strong data-count="mastered">—</strong>
+              </button>
+            </div>
+          </div>
+
+          <div class="rail-section chapter-section">
+            <div class="rail-section-title">
+              <span>按章节</span>
+              <button class="text-button" id="clearChapterButton" type="button">
+                清除
+              </button>
+            </div>
+            <div class="chapter-list" id="chapterList"></div>
+          </div>
+
+          <div class="rail-note">
+            <strong>口径说明</strong>
+            <p>
+              “近年”取 2019—2022 四个考试轮次，2022 A/B 卷合并为一轮。AI
+              补全题已在关联真题中单独标明。
+            </p>
+          </div>
+
+          <button class="reset-button" id="resetKnowledgeButton" type="button">
+            <svg><use href="#i-refresh"></use></svg>
+            清空背诵记录
+          </button>
+        </aside>
+
+        <section class="kb-content" aria-live="polite">
+          <div class="content-toolbar">
+            <div>
+              <span class="eyebrow" id="contentEyebrow">近年优先</span>
+              <h2 id="resultTitle">正在整理考点</h2>
+            </div>
+            <div class="content-actions">
+              <span class="result-count" id="resultCount">—</span>
+              <button class="quiet-button" id="toggleAllButton" type="button">
+                全部展开
+              </button>
+            </div>
+          </div>
+
+          <div class="reading-list" id="readingList">
+            <div class="loading-card">
+              <svg class="spin"><use href="#i-loader"></use></svg>
+              <span>正在载入考点与关联试题</span>
+            </div>
+          </div>
+
+          <div class="flash-view" id="flashView" hidden></div>
+
+          <div class="empty-state" id="emptyState" hidden>
+            <svg><use href="#i-search"></use></svg>
+            <h3>没有符合条件的考点</h3>
+            <p>调整搜索词、章节或快速范围后再试。</p>
+            <button class="primary-button" id="clearFiltersButton" type="button">
+              清除筛选
+            </button>
+          </div>
+
+          <div class="extension-note">
+            <span class="eyebrow">课堂延伸</span>
+            <p>
+              <code>vector::reserve(n)</code> 只预留至少容纳 n 个元素的容量，不改变
+              <code>size()</code>，也不会创建元素；这是复习补充，不计入历史考频。
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="kb-footer">
+      <span>2007—2022 历年试卷 · 14 个章节 · 69 个具体考点</span>
+      <span class="footer-separator"></span>
+      <span>背诵卡为考点归纳，不等同于原卷官方答案</span>
+      <span class="footer-spacer"></span>
+      <span>记录仅保存在本机浏览器</span>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/knowledge-notes.js"></script>
+    <script src="/knowledge.js"></script>
+  </body>
+</html>

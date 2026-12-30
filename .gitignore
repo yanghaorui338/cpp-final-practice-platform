@@ -1,0 +1,8 @@
+node_modules/
+logs/
+release/
+.DS_Store
+Thumbs.db
+*.log
+*.pid
+

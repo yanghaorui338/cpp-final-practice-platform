@@ -1,0 +1,24 @@
+{
+  "name": "cpp-final-practice-platform",
+  "version": "1.1.0",
+  "description": "可本地运行的 C++ 期末试卷练习、知识点背诵、易错判断与在线编程判题平台",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "cpp",
+    "education",
+    "practice",
+    "self-hosted",
+    "judge"
+  ],
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/validate_question_bank.js --skip-programs && node tests/validate_knowledge_notes.js && node tests/validate_judgment_data.js",
+    "verify": "node tests/validate_question_bank.js && node tests/validate_knowledge_notes.js && node tests/validate_judgment_data.js",
+    "check": "npm run verify",
+    "knowledge:check": "node tests/validate_knowledge_notes.js",
+    "judgment:check": "node tests/validate_judgment_data.js"
+  }
+}

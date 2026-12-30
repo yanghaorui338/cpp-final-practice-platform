@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="C++ 期末试卷练习、自动判题与知识点分析平台"
+    />
+    <title>C++ 期末练习台</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <svg class="icon-sprite" aria-hidden="true">
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M18 6 6 18" />
+      </symbol>
+      <symbol id="i-book" viewBox="0 0 24 24">
+        <path d="M12 7v14M3 18a1 1 0 0 0 1 1h5a3 3 0 0 1 3 3" />
+        <path d="M3 4v14M21 18a1 1 0 0 1-1 1h-5a3 3 0 0 0-3 3M21 4v14" />
+        <path d="M21 4a2 2 0 0 0-2-2h-4a3 3 0 0 0-3 3v16" />
+        <path d="M3 4a2 2 0 0 1 2-2h4a3 3 0 0 1 3 3v16" />
+      </symbol>
+      <symbol id="i-cards" viewBox="0 0 24 24">
+        <rect x="7" y="3" width="14" height="15" rx="2" />
+        <path d="M3 7v12a2 2 0 0 0 2 2h11" />
+        <path d="M11 8h6M11 12h6" />
+      </symbol>
+      <symbol id="i-scales" viewBox="0 0 24 24">
+        <path d="M12 3v18M8 21h8M5 6h14" />
+        <path d="m5 6-3 6h6ZM19 6l-3 6h6Z" />
+        <path d="M2 12a3 3 0 0 0 6 0M16 12a3 3 0 0 0 6 0" />
+      </symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 8v4M12 16h.01" />
+      </symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24">
+        <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+      </symbol>
+      <symbol id="i-stats" viewBox="0 0 24 24">
+        <path d="M3 3v18h18" />
+        <path d="m7 16 4-5 4 3 5-7" />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-4-4" />
+      </symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+        <path d="M3 3v5h5" />
+      </symbol>
+      <symbol id="i-chevron-left" viewBox="0 0 24 24">
+        <path d="m15 18-6-6 6-6" />
+      </symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24">
+        <path d="m9 18 6-6-6-6" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m5 12 4 4L19 6" />
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 24 24">
+        <path d="m7 4 13 8-13 8z" />
+      </symbol>
+      <symbol id="i-send" viewBox="0 0 24 24">
+        <path d="m22 2-7 20-4-9-9-4Z" />
+        <path d="M22 2 11 13" />
+      </symbol>
+      <symbol id="i-code" viewBox="0 0 24 24">
+        <path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14" />
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
+      </symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24">
+        <rect x="9" y="9" width="11" height="11" rx="2" />
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+      </symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24">
+        <path d="M3 6h18M8 6V4h8v2M19 6l-1 15H6L5 6M10 11v5M14 11v5" />
+      </symbol>
+      <symbol id="i-terminal" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="16" rx="2" />
+        <path d="m7 9 3 3-3 3M13 15h4" />
+      </symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24">
+        <path d="M5 22V4M5 4h9l-1 4h7l-2 5 2 5h-7l-1-4H5" />
+      </symbol>
+      <symbol id="i-filter" viewBox="0 0 24 24">
+        <path d="M4 5h16l-6 7v6l-4 2v-8Z" />
+      </symbol>
+      <symbol id="i-check-circle" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="m8 12 3 3 5-6" />
+      </symbol>
+      <symbol id="i-x-circle" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="m9 9 6 6M15 9l-6 6" />
+      </symbol>
+      <symbol id="i-database" viewBox="0 0 24 24">
+        <ellipse cx="12" cy="5" rx="8" ry="3" />
+        <path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5" />
+        <path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" />
+      </symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </symbol>
+      <symbol id="i-loader" viewBox="0 0 24 24">
+        <path d="M21 12a9 9 0 1 1-6.2-8.6" />
+      </symbol>
+    </svg>
+
+    <div class="app-shell" id="app">
+      <header class="topbar">
+        <button
+          class="icon-button mobile-filter-button"
+          id="openFiltersButton"
+          type="button"
+          title="打开筛选"
+          aria-label="打开筛选"
+        >
+          <svg><use href="#i-menu"></use></svg>
+        </button>
+        <a class="brand" href="/" aria-label="C++ 期末练习台">
+          <span class="brand-mark"><span>C</span><span>++</span></span>
+          <span class="brand-copy">
+            <strong>C++ 期末练习台</strong>
+            <small>CS1501 · 2007—2022</small>
+          </span>
+        </a>
+
+        <nav class="view-tabs" aria-label="主导航">
+          <button class="view-tab is-active" type="button" data-view="practice">
+            <svg><use href="#i-book"></use></svg>
+            <span>刷题</span>
+          </button>
+          <a
+            class="view-tab"
+            href="/knowledge.html"
+            title="按具体知识点背诵"
+          >
+            <svg><use href="#i-cards"></use></svg>
+            <span>考点背诵</span>
+          </a>
+          <a
+            class="view-tab module-tab"
+            href="/judgment.html"
+            title="易混易错概念判断题"
+            aria-label="易错判断"
+          >
+            <svg><use href="#i-scales"></use></svg>
+            <span>易错判断</span>
+          </a>
+          <button class="view-tab" type="button" data-view="wrong">
+            <svg><use href="#i-alert"></use></svg>
+            <span>错题本</span>
+            <span class="tab-count" id="wrongTabCount">0</span>
+          </button>
+          <button class="view-tab" type="button" data-view="analysis">
+            <svg><use href="#i-chart"></use></svg>
+            <span>考情分析</span>
+          </button>
+          <button class="view-tab" type="button" data-view="stats">
+            <svg><use href="#i-stats"></use></svg>
+            <span>练习统计</span>
+          </button>
+        </nav>
+
+        <div class="topbar-status">
+          <span class="status-dot" id="serverDot"></span>
+          <span class="server-label" id="serverLabel">连接中</span>
+        </div>
+      </header>
+
+      <section class="study-layout" id="studyView">
+        <button
+          class="drawer-scrim"
+          id="filterScrim"
+          type="button"
+          aria-label="关闭筛选"
+        ></button>
+
+        <aside class="filter-rail" id="filterPanel" aria-label="题库筛选">
+          <div class="rail-heading">
+            <div>
+              <span class="eyebrow">题库</span>
+              <h2>筛选条件</h2>
+            </div>
+            <button
+              class="icon-button drawer-close"
+              id="closeFiltersButton"
+              type="button"
+              title="关闭筛选"
+              aria-label="关闭筛选"
+            >
+              <svg><use href="#i-close"></use></svg>
+            </button>
+          </div>
+
+          <label class="search-field">
+            <svg><use href="#i-search"></use></svg>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="搜索题干 / 考点"
+              autocomplete="off"
+            />
+          </label>
+
+          <div class="scope-section">
+            <span class="scope-label">题库范围</span>
+            <div class="scope-switch" role="group" aria-label="题库范围">
+              <button
+                class="scope-option is-active"
+                type="button"
+                data-scope="curated"
+                aria-pressed="true"
+              >
+                <span>精选</span>
+                <small id="curatedScopeCount">0</small>
+              </button>
+              <button
+                class="scope-option"
+                type="button"
+                data-scope="full"
+                aria-pressed="false"
+              >
+                <span>全部</span>
+                <small id="fullScopeCount">0</small>
+              </button>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label for="paperFilter">试卷</label>
+            <select id="paperFilter"></select>
+          </div>
+          <div class="filter-group">
+            <label for="chapterFilter">章节</label>
+            <select id="chapterFilter"></select>
+          </div>
+          <div class="filter-group">
+            <label for="topicFilter">考点</label>
+            <select id="topicFilter"></select>
+          </div>
+          <div class="filter-group">
+            <label for="typeFilter">题型</label>
+            <select id="typeFilter">
+              <option value="">全部题型</option>
+              <option value="single_choice">单项选择</option>
+              <option value="multiple_choice">多项选择</option>
+              <option value="fill">填空</option>
+              <option value="output">程序输出</option>
+              <option value="program">编程题</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="statusFilter">练习状态</label>
+            <select id="statusFilter">
+              <option value="">全部状态</option>
+              <option value="unanswered">未作答</option>
+              <option value="incorrect">最近答错</option>
+              <option value="correct">最近答对</option>
+              <option value="mastered">已掌握</option>
+            </select>
+          </div>
+
+          <div class="filter-summary">
+            <span>当前题组</span>
+            <strong id="filteredCount">0 题</strong>
+          </div>
+          <button class="secondary-button full-width" id="resetFiltersButton" type="button">
+            <svg><use href="#i-reset"></use></svg>
+            重置筛选
+          </button>
+
+          <div class="source-legend">
+            <span class="eyebrow">答案来源</span>
+            <span><i class="source-dot official"></i>官方答案</span>
+            <span><i class="source-dot corrected"></i>校订答案</span>
+            <span><i class="source-dot ocr_partial"></i>OCR 残缺</span>
+            <span><i class="source-dot ai_supplement"></i>AI 补全</span>
+          </div>
+        </aside>
+
+        <main class="question-stage">
+          <div class="stage-heading">
+            <div>
+              <span class="eyebrow" id="stageEyebrow">练习工作区</span>
+              <h1 id="stageTitle">近年高频题</h1>
+            </div>
+            <div class="question-position">
+              <button
+                class="secondary-button compact mobile-sheet-open"
+                id="openSheetButton"
+                type="button"
+              >
+                答题卡
+              </button>
+              <button
+                class="icon-button"
+                id="previousQuestionButton"
+                type="button"
+                title="上一题"
+                aria-label="上一题"
+              >
+                <svg><use href="#i-chevron-left"></use></svg>
+              </button>
+              <span id="questionPosition">0 / 0</span>
+              <button
+                class="icon-button"
+                id="nextQuestionButton"
+                type="button"
+                title="下一题"
+                aria-label="下一题"
+              >
+                <svg><use href="#i-chevron-right"></use></svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="questionMount" class="question-mount" aria-live="polite">
+            <div class="loading-panel">
+              <svg class="spin"><use href="#i-loader"></use></svg>
+              <span>正在载入题库</span>
+            </div>
+          </div>
+        </main>
+
+        <aside class="overview-rail" aria-label="答题卡">
+          <div class="rail-heading compact">
+            <div>
+              <span class="eyebrow">答题卡</span>
+              <h2>题组进度</h2>
+            </div>
+            <button
+              class="icon-button mobile-sheet-toggle"
+              id="closeSheetButton"
+              type="button"
+              title="关闭答题卡"
+              aria-label="关闭答题卡"
+            >
+              <svg><use href="#i-close"></use></svg>
+            </button>
+          </div>
+
+          <div class="progress-overview">
+            <div class="progress-donut" id="progressDonut">
+              <span id="progressPercent">0%</span>
+            </div>
+            <div>
+              <strong id="answeredCount">0 / 0</strong>
+              <span>已完成</span>
+            </div>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <span id="progressBar"></span>
+          </div>
+
+          <div class="metric-list">
+            <div>
+              <span><i class="legend-dot correct"></i>最近答对</span>
+              <strong id="railCorrectCount">0</strong>
+            </div>
+            <div>
+              <span><i class="legend-dot incorrect"></i>最近答错</span>
+              <strong id="railWrongCount">0</strong>
+            </div>
+            <div>
+              <span><i class="legend-dot mastered"></i>已掌握</span>
+              <strong id="railMasteredCount">0</strong>
+            </div>
+          </div>
+
+          <div class="answer-sheet-heading">
+            <span>题目</span>
+            <span>点击跳转</span>
+          </div>
+          <div class="answer-sheet" id="answerSheet"></div>
+
+          <button
+            class="secondary-button full-width mobile-sheet-toggle"
+            id="closeSheetBottomButton"
+            type="button"
+          >
+            返回题目
+          </button>
+        </aside>
+      </section>
+
+      <section class="page-view" id="analysisView" hidden>
+        <div class="page-heading">
+          <div>
+            <span class="eyebrow">2007—2022 试卷与课堂 PPT</span>
+            <h1>章节与考点频次</h1>
+            <p>练习题库按原卷考点映射到 14 个章节、69 个考点。</p>
+          </div>
+          <div class="download-actions">
+            <a class="secondary-button" href="/downloads/C%2B%2B%E6%9C%9F%E6%9C%AB%E8%80%83%E7%82%B9%E7%B2%BE%E5%87%86%E5%88%86%E6%9E%90%E6%8A%A5%E5%91%8A.docx" download>
+              <svg><use href="#i-download"></use></svg>
+              分析报告
+            </a>
+            <a class="secondary-button" href="/downloads/C%2B%2B%E6%9C%9F%E6%9C%AB%E8%80%83%E7%82%B9%E9%A2%91%E6%AC%A1%E7%9F%A9%E9%98%B5.xlsx" download>
+              <svg><use href="#i-download"></use></svg>
+              频次矩阵
+            </a>
+          </div>
+        </div>
+        <div id="analysisMount"></div>
+      </section>
+
+      <section class="page-view" id="statsView" hidden>
+        <div class="page-heading">
+          <div>
+            <span class="eyebrow">本地学习记录</span>
+            <h1>练习统计</h1>
+            <p>答题记录保存在当前浏览器，可随时继续上次进度。</p>
+          </div>
+          <button class="danger-button" id="clearProgressButton" type="button">
+            <svg><use href="#i-trash"></use></svg>
+            清空记录
+          </button>
+        </div>
+        <div id="statsMount"></div>
+      </section>
+
+      <footer class="app-footer">
+        <span id="footerSummary">题库载入中</span>
+        <span class="footer-separator"></span>
+        <span id="compilerSummary">C++17</span>
+        <span class="footer-spacer"></span>
+        <span>本地练习环境</span>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>

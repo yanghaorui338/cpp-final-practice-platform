@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="C++ 易混、易错知识点判断题练习，独立记录错题与掌握进度"
+    />
+    <title>C++ 易错判断</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/knowledge.css" />
+    <link rel="stylesheet" href="/judgment.css" />
+  </head>
+  <body>
+    <svg class="icon-sprite" aria-hidden="true">
+      <symbol id="i-book" viewBox="0 0 24 24">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+      </symbol>
+      <symbol id="i-cards" viewBox="0 0 24 24">
+        <rect x="7" y="3" width="14" height="15" rx="2" />
+        <path d="M3 7v12a2 2 0 0 0 2 2h11" />
+        <path d="M11 8h6M11 12h6" />
+      </symbol>
+      <symbol id="i-scales" viewBox="0 0 24 24">
+        <path d="M12 3v18M8 21h8M5 6h14" />
+        <path d="m5 6-3 6h6ZM19 6l-3 6h6Z" />
+        <path d="M2 12a3 3 0 0 0 6 0M16 12a3 3 0 0 0 6 0" />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-4-4" />
+      </symbol>
+      <symbol id="i-filter" viewBox="0 0 24 24">
+        <path d="M4 5h16l-6 7v6l-4 2v-8Z" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M18 6 6 18" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m5 12 4 4L19 6" />
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M18 6 6 18" />
+      </symbol>
+      <symbol id="i-check-circle" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="m8 12 3 3 5-6" />
+      </symbol>
+      <symbol id="i-x-circle" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="m9 9 6 6M15 9l-6 6" />
+      </symbol>
+      <symbol id="i-chevron-left" viewBox="0 0 24 24">
+        <path d="m15 18-6-6 6-6" />
+      </symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24">
+        <path d="m9 18 6-6-6-6" />
+      </symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+        <path d="M3 3v5h5" />
+      </symbol>
+      <symbol id="i-shuffle" viewBox="0 0 24 24">
+        <path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+      </symbol>
+      <symbol id="i-flame" viewBox="0 0 24 24">
+        <path d="M12 22c4 0 7-2.7 7-6.6 0-2.7-1.5-5.1-4.5-7.4.2 2.2-.7 3.8-2.2 4.7.2-4.3-2.2-7.3-5.2-9.7.2 4.1-2.1 6.1-3.8 8.5C1.5 14 3.1 22 12 22Z" />
+      </symbol>
+      <symbol id="i-target" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <circle cx="12" cy="12" r="5" />
+        <circle cx="12" cy="12" r="1" />
+      </symbol>
+      <symbol id="i-terminal" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="16" rx="2" />
+        <path d="m7 9 3 3-3 3M13 15h4" />
+      </symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24">
+        <path d="M3 6h18M8 6V4h8v2M19 6l-1 15H6L5 6M10 11v5M14 11v5" />
+      </symbol>
+      <symbol id="i-loader" viewBox="0 0 24 24">
+        <path d="M21 12a9 9 0 1 1-6.2-8.6" />
+      </symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24">
+        <path d="M19 12H5M11 18l-6-6 6-6" />
+      </symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </symbol>
+    </svg>
+
+    <header class="kb-topbar jd-topbar">
+      <a class="kb-brand" href="/" aria-label="返回 C++ 期末练习台">
+        <span class="kb-brand-mark"><span>C</span><span>++</span></span>
+        <span class="kb-brand-copy">
+          <strong>C++ 易错判断</strong>
+          <small>概念辨析 · 独立练习</small>
+        </span>
+      </a>
+      <nav class="kb-nav jd-nav" aria-label="主导航">
+        <a href="/">
+          <svg><use href="#i-terminal"></use></svg>
+          <span>刷题平台</span>
+        </a>
+        <a href="/knowledge.html">
+          <svg><use href="#i-cards"></use></svg>
+          <span>考点背诵</span>
+        </a>
+        <a class="is-active" href="/judgment.html" aria-current="page">
+          <svg><use href="#i-scales"></use></svg>
+          <span>易错判断</span>
+        </a>
+      </nav>
+      <div class="kb-data-status">
+        <span class="status-dot" id="dataStatusDot"></span>
+        <span id="dataStatusText">正在载入</span>
+      </div>
+      <button
+        class="icon-button mobile-filter-button"
+        id="openFilterButton"
+        type="button"
+        title="打开筛选"
+        aria-label="打开筛选"
+      >
+        <svg><use href="#i-filter"></use></svg>
+      </button>
+    </header>
+
+    <main class="jd-shell">
+      <section class="jd-overview" aria-labelledby="pageTitle">
+        <div class="jd-overview-copy">
+          <span class="eyebrow">试卷易错点 × 课堂概念 × 一题一辨析</span>
+          <h1 id="pageTitle">C++ 易混易错判断</h1>
+          <p>
+            每道题只校验一个概念边界。提交后立即显示判断依据；答错自动进入错题重练，连续答对两次才记为掌握。
+          </p>
+          <div class="jd-focus-chips" aria-label="重点范围">
+            <span><svg><use href="#i-flame"></use></svg>近年高频</span>
+            <span><svg><use href="#i-scales"></use></svg>真假混杂</span>
+            <span><svg><use href="#i-target"></use></svg>覆盖 14 章</span>
+          </div>
+        </div>
+        <div class="jd-overview-metrics" aria-label="判断题练习概览">
+          <div>
+            <span>辨析总数</span>
+            <strong id="totalMetric">—</strong>
+            <small>独立判断题库</small>
+          </div>
+          <div>
+            <span>当前正确率</span>
+            <strong id="accuracyMetric">—</strong>
+            <small id="attemptMetric">尚未作答</small>
+          </div>
+          <div>
+            <span>待重练</span>
+            <strong id="wrongMetric">—</strong>
+            <small>答错且未稳固</small>
+          </div>
+        </div>
+      </section>
+
+      <div class="jd-toolbar">
+        <label class="search-field" for="judgmentSearch">
+          <svg><use href="#i-search"></use></svg>
+          <input
+            id="judgmentSearch"
+            type="search"
+            placeholder="搜索概念、题干、解析或章节"
+            autocomplete="off"
+          />
+          <kbd>/</kbd>
+        </label>
+        <label class="sort-control jd-order-control">
+          <span>顺序</span>
+          <select id="orderSelect">
+            <option value="sequence">章节顺序</option>
+            <option value="random">随机练习</option>
+          </select>
+        </label>
+        <button class="secondary-tool" id="quickHotButton" type="button">
+          <svg><use href="#i-flame"></use></svg>
+          近年高频
+        </button>
+        <button
+          class="icon-button mobile-filter-button"
+          id="mobileFilterButton"
+          type="button"
+          title="打开筛选"
+          aria-label="打开筛选"
+        >
+          <svg><use href="#i-filter"></use></svg>
+        </button>
+      </div>
+
+      <div class="jd-layout">
+        <button
+          class="jd-scrim"
+          id="filterScrim"
+          type="button"
+          aria-label="关闭筛选"
+        ></button>
+
+        <aside class="jd-filter-rail" id="filterRail" aria-label="判断题筛选">
+          <div class="jd-rail-title">
+            <div>
+              <span class="eyebrow">练习范围</span>
+              <h2>筛选与进度</h2>
+            </div>
+            <button
+              class="icon-button jd-rail-close"
+              id="closeFilterButton"
+              type="button"
+              title="关闭筛选"
+              aria-label="关闭筛选"
+            >
+              <svg><use href="#i-close"></use></svg>
+            </button>
+          </div>
+
+          <div class="jd-progress-panel">
+            <div class="jd-progress-ring" id="progressRing">
+              <span id="progressPercent">0%</span>
+            </div>
+            <div>
+              <strong id="answeredSummary">0 / 0</strong>
+              <span>已作答</span>
+              <small id="masteredSummary">0 道已掌握</small>
+            </div>
+          </div>
+
+          <section class="jd-filter-section">
+            <div class="jd-section-title">
+              <span>快速范围</span>
+              <small id="scopeCount">0 道</small>
+            </div>
+            <div class="jd-scope-list" id="scopeList">
+              <button class="is-active" type="button" data-scope="all">
+                <span>全部判断</span>
+                <strong data-count="all">—</strong>
+              </button>
+              <button type="button" data-scope="hot">
+                <span><i class="jd-dot hot"></i>近年高频</span>
+                <strong data-count="hot">—</strong>
+              </button>
+              <button type="button" data-scope="unanswered">
+                <span><i class="jd-dot unanswered"></i>未作答</span>
+                <strong data-count="unanswered">—</strong>
+              </button>
+              <button type="button" data-scope="wrong">
+                <span><i class="jd-dot wrong"></i>错题重练</span>
+                <strong data-count="wrong">—</strong>
+              </button>
+              <button type="button" data-scope="mastered">
+                <span><i class="jd-dot mastered"></i>已掌握</span>
+                <strong data-count="mastered">—</strong>
+              </button>
+            </div>
+          </section>
+
+          <section class="jd-filter-section">
+            <div class="jd-section-title">
+              <span>难度</span>
+              <small>3 档</small>
+            </div>
+            <div class="jd-segment" id="difficultyList">
+              <button class="is-active" type="button" data-difficulty="all">全部</button>
+              <button type="button" data-difficulty="基础">基础</button>
+              <button type="button" data-difficulty="易混">易混</button>
+              <button type="button" data-difficulty="进阶">进阶</button>
+            </div>
+          </section>
+
+          <section class="jd-filter-section jd-chapter-section">
+            <div class="jd-section-title">
+              <span>按章节</span>
+              <button class="jd-text-button" id="clearChapterButton" type="button">
+                清除
+              </button>
+            </div>
+            <div class="jd-chapter-list" id="chapterList"></div>
+          </section>
+
+          <div class="jd-rail-note">
+            <strong>独立记录</strong>
+            <p>
+              本模块不读取刷题平台的错题本，也不改动背诵册的掌握状态；所有进度单独保存在当前浏览器。
+            </p>
+          </div>
+
+          <button class="jd-reset-button" id="resetJudgmentButton" type="button">
+            <svg><use href="#i-refresh"></use></svg>
+            清空判断记录
+          </button>
+        </aside>
+
+        <section class="jd-content" aria-live="polite">
+          <div class="jd-content-toolbar">
+            <div>
+              <span class="eyebrow" id="contentEyebrow">全部判断</span>
+              <h2 id="resultTitle">正在整理判断题</h2>
+            </div>
+            <div class="jd-content-actions">
+              <span class="jd-position" id="questionPosition">0 / 0</span>
+              <button
+                class="icon-button"
+                id="previousQuestionButton"
+                type="button"
+                title="上一题"
+                aria-label="上一题"
+              >
+                <svg><use href="#i-chevron-left"></use></svg>
+              </button>
+              <button
+                class="icon-button"
+                id="nextQuestionButton"
+                type="button"
+                title="下一题"
+                aria-label="下一题"
+              >
+                <svg><use href="#i-chevron-right"></use></svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="questionMount" class="jd-question-mount">
+            <div class="jd-loading">
+              <svg class="spin"><use href="#i-loader"></use></svg>
+              <span>正在载入判断题</span>
+            </div>
+          </div>
+
+          <div class="jd-empty" id="emptyState" hidden>
+            <svg><use href="#i-search"></use></svg>
+            <h3>没有符合条件的判断题</h3>
+            <p>调整章节、难度、状态或搜索词后再试。</p>
+            <button class="jd-primary-button" id="clearFiltersButton" type="button">
+              清除全部筛选
+            </button>
+          </div>
+
+          <section class="jd-answer-map" id="answerMapSection" aria-labelledby="answerMapTitle">
+            <div class="jd-answer-map-heading">
+              <div>
+                <span class="eyebrow">题组导航</span>
+                <h3 id="answerMapTitle">答案地图</h3>
+              </div>
+              <div class="jd-map-legend">
+                <span><i class="jd-dot correct"></i>答对</span>
+                <span><i class="jd-dot wrong"></i>答错</span>
+                <span><i class="jd-dot unanswered"></i>未答</span>
+              </div>
+            </div>
+            <div class="jd-answer-map-grid" id="answerMap"></div>
+          </section>
+        </section>
+      </div>
+    </main>
+
+    <footer class="kb-footer jd-footer">
+      <span id="footerSummary">C++ 易混易错判断题</span>
+      <span class="footer-separator"></span>
+      <span>判断与解析依据历年试卷、课堂 PPT 和具体考点整理</span>
+      <span class="footer-spacer"></span>
+      <span>独立记录 · 仅保存在本机浏览器</span>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/judgment-data.js"></script>
+    <script src="/judgment.js"></script>
+  </body>
+</html>
